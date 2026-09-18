@@ -1,0 +1,38 @@
+{
+  "name": "rag-nextjs-ollama-qdrant",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"docker start chroma-db || docker run -d --name chroma-db -p 8000:8000 ghcr.io/chroma-core/chroma:latest\" \"next dev\"",
+    "build": "next build",
+    "start": "next start",
+    "ingest": "node scripts/ingest.js"
+  },
+  "dependencies": {
+    "@chroma-core/default-embed": "^0.1.8",
+    "@langchain/community": "^0.3.49",
+    "@langchain/ollama": "^0.2.3",
+    "@vitalets/google-translate-api": "^9.2.1",
+    "chromadb": "^3.0.9",
+    "clsx": "^2.1.1",
+    "exceljs": "^4.4.0",
+    "formidable": "^2.1.1",
+    "langchain": "^0.3.30",
+    "lucide-react": "^0.534.0",
+    "mammoth": "^1.9.1",
+    "next": "^15.3.4",
+    "node-fetch": "^3.3.2",
+    "pdf-parse": "^1.1.1",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "react-markdown": "^10.1.0",
+    "uuid": "^11.1.0",
+    "zod": "^3.22.3"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^9.2.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17"
+  }
+}

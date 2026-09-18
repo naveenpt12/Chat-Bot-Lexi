@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  chroma:
+    image: ghcr.io/chroma-core/chroma:latest
+    container_name: chroma-db
+    ports:
+      - "8000:8000"
+    platform: linux/amd64 
+    networks:
+      - ragnet
+
+  nextjs-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nextjs-rag
+    ports:
+      - "3000:3000"
+    depends_on:
+      - chroma
+    networks:
+      - ragnet
+    environment:
+      - CHROMA_URL=http://chroma:8000
+
+networks:
+  ragnet:
